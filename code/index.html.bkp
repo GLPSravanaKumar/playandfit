@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1"/>
+        <meta name="theme-color" content="#000000"/>
+        <meta name="description" content="Cricket-themed Web Application"/>
+        <link rel="icon" href="favicon.jpg"/>
+        <link rel="manifest" href="/manifest.json"/>
+        <title>Play & Fit Box_Cricket</title>
+        <style> body { font-family: Arial, sans-serif; background-color: #666; color: white; text-align: center; } header { background: black; padding: 10px; } h1 { color: orange; } .form-container { background: #555; padding: 20px; width: 50%; margin: auto; border-radius: 10px; } input, button { display: block; width: 90%; padding: 10px; margin: 10px auto; } button { background: green; color: white; cursor: pointer; } footer { margin-top: 20px; } </style>
+            
+        <script defer="defer" src="/static/js/main.8186406d.js"></script>
+        <link href="static/css/main.e6c13ad2.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1>WELCOME TO PLAY & FIT BOX_CRICKET JPT</h1>
+</header>
+
+<div class="form-container">
+    <h2>Get Ready to Play!</h2>
+    <input type="radio" name="method" value="POST" checked> POST
+
+
+    <form id="bookingForm">
+        <input id="name" placeholder="Name" required>
+        <input id="mobileNumber" placeholder="Mobile Number" required>
+        <input id="date" type="date" required>
+        <input id="start_time" type="time" required>
+        <input id="end_time" type="time" required>
+        <input id="instaId" placeholder="Instagram ID (optional)">
+        <button type="submit">Book Slot</button>
+    </form>
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const bookingData = {
+        name: document.getElementById("name").value,
+        mobileNumber: document.getElementById("mobileNumber").value,
+        date: document.getElementById("date").value,
+        timeSlot:
+            document.getElementById("start_time").value + "-" +
+            document.getElementById("end_time").value,
+        instaId: document.getElementById("instaId").value
+    };
+
+    fetch("https://7tqc49d73b.execute-api.us-east-1.amazonaws.com/dev/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bookingData)
+    })
+    .then(res => res.json())
+    .then(() => alert("Booking successful!"))
+    .catch(() => alert("Booking failed"));
+});
+</script>
+        <footer>
+            &copy;2025 Cricket Play & Fit. All Rights Reserved. Please Follow us on instagram 
+            <a href="https://www.instagram.com/playandfit_boxcricket_jpt?igsh=MWI0aTJoOWZvbGN6ag==" target="_blank">
+                <img src="insta.png" alt="insta Logo">
+            </a>
+        </footer>
+
+</body>
+
+</html>
